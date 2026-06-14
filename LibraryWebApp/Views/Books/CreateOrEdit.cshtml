@@ -1,0 +1,61 @@
+﻿@model LibraryWebApp.Models.Book
+
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Створення книги" : "Редагування книги";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (ViewData.ModelState.ContainsKey(""))
+{
+    <div class="alert alert-danger">
+        @Html.ValidationSummary(true, "Будь ласка, виправте наступні помилки:")
+    </div>
+}
+
+<form asp-action="SaveBook" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group mb-3">
+        <label asp-for="Title" class="control-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="ISBN" class="control-label"></label>
+        <input asp-for="ISBN" class="form-control" />
+        <span asp-validation-for="ISBN" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="PublicationYear" class="control-label"></label>
+        <input asp-for="PublicationYear" class="form-control" type="number" />
+        <span asp-validation-for="PublicationYear" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Pages" class="control-label"></label>
+        <input asp-for="Pages" class="form-control" type="number" />
+        <span asp-validation-for="Pages" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="AuthorId" class="control-label">Автор</label>
+        <select asp-for="AuthorId" class="form-control" asp-items="@(new SelectList(ViewBag.Authors, "Id", "LastName", Model.AuthorId))">
+            <option value="">-- Виберіть автора --</option>
+        </select>
+        <span asp-validation-for="AuthorId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Зберегти</button>
+        <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
